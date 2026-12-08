@@ -120,7 +120,7 @@ typedef struct {
   uint8_t type_byte;
   bool flashcart;
   bool counterfeit;
-  bool logo_valid;
+  bool header_valid;
   bool checksum_valid;
   uint32_t rom_size;
   uint32_t save_size;

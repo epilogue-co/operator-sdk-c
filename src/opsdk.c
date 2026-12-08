@@ -55,7 +55,7 @@
 #define ERROR_CODE 0x02
 
 #define SIG_TYPE 0x02
-#define SIG_LOGO 0x03
+#define SIG_HEADER_VALID 0x03
 #define SIG_CHECKSUM 0x04
 #define SIG_ROM_SHIFT 0x05
 #define SIG_SAVE_SHIFT 0x06
@@ -625,7 +625,7 @@ void opsdk_parse_signature(const uint8_t raw[OPSDK_SIGNATURE_SIZE], opsdk_cart_t
   uint8_t flags = raw[SIG_TYPE] & FLAGS_MASK;
   c->flashcart = (flags & FLAG_FLASHCART) != 0;
   c->counterfeit = (flags & FLAG_COUNTERFEIT) != 0;
-  c->logo_valid = raw[SIG_LOGO] != 0;
+  c->header_valid = raw[SIG_HEADER_VALID] != 0;
   c->checksum_valid = raw[SIG_CHECKSUM] != 0;
 
   uint32_t pow2 = raw[SIG_ROM_SHIFT] ? (raw[SIG_ROM_SHIFT] < 32 ? 1u << raw[SIG_ROM_SHIFT] : 0) : 0;

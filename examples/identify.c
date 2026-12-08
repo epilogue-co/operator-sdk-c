@@ -46,7 +46,7 @@ int main(int argc, char **argv) {
   opsdk_cart_t cart;
   rc = opsdk_cart_status(dev, &cart);
   if (rc != OPSDK_OK) goto fail;
-  if (!cart.logo_valid) {
+  if (!cart.header_valid) {
     printf("No readable cartridge. Insert one or reseat it.\n");
   } else {
     printf("%s, game %u B, save %u B\n", platform_name(cart.platform), cart.rom_size, cart.save_size);
